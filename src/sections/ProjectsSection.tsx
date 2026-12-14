@@ -437,96 +437,115 @@ const ProjectsSection = () => {
 
   return (
     <>
-      <section id="projects" className="scroll-mt-32 bg-[#f8f7f4] px-8 py-32">
+      <section
+        id="projects"
+        aria-labelledby="projects-heading"
+        className="scroll-mt-24 bg-[#FDFCFA] px-6 py-20 sm:px-8 lg:py-24"
+      >
         <div className="mx-auto max-w-[1100px]">
-          {/* Label */}
-          <div className="mb-6">
-            <span className="rounded-full border border-black/[0.08] bg-white px-4 py-1.5 text-[12px] uppercase tracking-[0.14em] text-[#7a7570]">
-              Projects
-            </span>
-          </div>
-
-          {/* Title */}
-          <h2 className="text-4xl leading-tight text-[#1a1714]">
-            문제 해결과 학습을 기반으로 프로젝트를 구성합니다
-          </h2>
-
-          <p className="mt-6 max-w-[800px] text-[16px] leading-7 text-[#5f5a55]">
-            단순 개발뿐 아니라 기획, AI 활용, 학습 공유 경험을 통해 문제를
-            해결하는 방식으로 프로젝트를 진행했습니다.
+          <p className="mb-6 text-lg font-bold tracking-[0.14em] text-[#4263EB]">
+            PROJECTS
           </p>
 
-          {/* Grid */}
-          <div className="mt-16 grid gap-10 md:grid-cols-3">
-            {projects.map((project) => (
-              <div
-                key={project.title}
-                onClick={() => setSelectedProject(project)}
-                className="cursor-pointer rounded-[24px] border border-black/[0.06] bg-white overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_10px_40px_rgba(0,0,0,0.05)]"
-              >
-                {/* Image */}
-                <div className="h-50 bg-[#eee]">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
+          <h2
+            id="projects-heading"
+            className="break-keep text-[30px] font-extrabold leading-[1.4] tracking-[-0.04em] text-[#252525] sm:text-[38px]"
+          >
+            직접 만들고 개선한 서비스입니다.
+          </h2>
 
-                {/* Content */}
-                <div className="p-6">
-                  {/* Title */}
-                  <h3 className="text-[18px] text-[#1a1714] leading-snug">
-                    {project.title}
-                  </h3>
+          <p className="mt-4 break-keep text-base leading-8 text-[#686862] sm:text-lg">
+            프로젝트별 담당 역할과 구현 과정, 결과를 소개합니다.
+          </p>
 
-                  <p className="text-xs text-[#7a7570] uppercase tracking-wide">
-                    {project.context}
-                  </p>
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
+            {projects.map((project) => {
+              const hasGithub = /^https?:\/\//.test(project.links.github);
 
-                  {/* Role */}
-                  <p className="mt-2 text-sm text-[#7a7570]">{project.role}</p>
-
-                  {/* Description */}
-                  <p className="mt-4 text-[14px] leading-6 text-[#5f5a55]">
-                    {project.description}
-                  </p>
-
-                  {/* Highlights */}
-                  <ul className="mt-5 space-y-2">
-                    {project.highlights.map((item) => (
-                      <li
-                        key={item}
-                        className='text-[13px] text-[#6f6a65] before:mr-2 before:text-[#c17b3a] before:content-["•"]'
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Links */}
-                  <div className="mt-6 flex gap-3">
-                    <a
-                      href={project.links.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full bg-[#1a1714] px-4 py-2 text-xs text-white transition hover:bg-[#3a342c]"
-                    >
-                      {project.buttonText || "Live Demo"}
-                    </a>
-
-                    <a
-                      href={project.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-black/[0.12] px-4 py-2 text-xs text-[#1a1714] hover:bg-black/[0.04]"
-                    >
-                      GitHub
-                    </a>
+              return (
+                <article
+                  key={project.title}
+                  className="flex flex-col overflow-hidden rounded-2xl border border-[#E5E7EE] bg-white"
+                >
+                  {/* 대표 이미지 */}
+                  <div className="aspect-[16/10] overflow-hidden border-b border-[#EEEFF3] bg-[#F1F3F8]">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} 대표 화면`}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
                   </div>
-                </div>
-              </div>
-            ))}
+
+                  {/* 내용 */}
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    {project.context && (
+                      <p className="mb-2 text-xs font-semibold leading-5 text-[#4263EB]">
+                        {project.context}
+                      </p>
+                    )}
+
+                    <h3 className="text-2xl font-bold tracking-tight text-[#252525]">
+                      {project.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm font-medium leading-6 text-[#77776F]">
+                      {project.role}
+                    </p>
+
+                    <p className="mt-4 break-keep text-base leading-7 text-[#686862]">
+                      {project.description}
+                    </p>
+
+                    {/* 버튼 */}
+                    <div className="mt-auto pt-7">
+                      <div className="flex flex-wrap items-center gap-3 border-t border-[#EEEFF3] pt-5">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project)}
+                          className="rounded-lg bg-[#4263EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3451C6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4263EB]"
+                        >
+                          자세히 보기
+                          <span aria-hidden="true" className="ml-2">
+                            →
+                          </span>
+                        </button>
+
+                        {project.links.demo && (
+                          <a
+                            href={project.links.demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#686862] transition-colors hover:bg-[#F5F7FC] hover:text-[#4263EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4263EB]"
+                          >
+                            {project.buttonText === "시연 영상"
+                              ? "시연 영상"
+                              : "사이트"}
+                            <span aria-hidden="true" className="ml-1">
+                              ↗
+                            </span>
+                          </a>
+                        )}
+
+                        {hasGithub && (
+                          <a
+                            href={project.links.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#686862] transition-colors hover:bg-[#F5F7FC] hover:text-[#4263EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4263EB]"
+                          >
+                            GitHub
+                            <span aria-hidden="true" className="ml-1">
+                              ↗
+                            </span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
