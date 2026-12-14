@@ -5,11 +5,26 @@ export type Project = {
   role: string;
   description: string;
   image: string;
+  buttonText?: string;
+
+  period?: string;
+  team?: string;
+  stacks?: string[];
+  contributions?: string[];
+
+  troubleshooting?: {
+    problem: string;
+    solution: string;
+    result?: string;
+  }[];
+
   links: {
     demo: string;
     github: string;
   };
+
   highlights: string[];
+
   details?: {
     image: string;
     description: string;
