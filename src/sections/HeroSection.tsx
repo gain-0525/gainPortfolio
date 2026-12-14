@@ -1,4 +1,4 @@
-import profileImage from "../assets/portfolio_profile.png";
+import profileImage from "../assets/portfolio_profile.jpg";
 const AboutSection = () => {
   return (
     <section
@@ -14,7 +14,7 @@ const AboutSection = () => {
         <div className="grid items-start gap-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20">
           {/* 왼쪽: 사진과 기본 정보 */}
           <aside className="mx-auto w-full max-w-[280px] lg:mx-0">
-            <div className="mt-2 w-[180px] max-w-full overflow-hidden rounded-2xl">
+            <div className="mt-2 w-[200px] max-w-full overflow-hidden rounded-2xl">
               <img
                 src={profileImage}
                 alt="프로필 사진"
