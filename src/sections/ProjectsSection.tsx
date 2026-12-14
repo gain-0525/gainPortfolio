@@ -59,6 +59,49 @@ const ProjectsSection = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const projects = [
     {
+      title: "Snorose",
+      service: "숙명여자대학교 구성원을 위한 커뮤니티",
+      role: "Frontend Developer · Editor / Migration TF",
+      team: "팀 프로젝트 · 서비스 운영",
+      buttonText: "서비스 보기",
+      description:
+        "3만 명 이상의 사용자가 이용하는 숙명여자대학교 커뮤니티입니다. 프론트엔드 개발과 운영에 참여하며 에디터 개선, 기존 게시글 호환성 대응, 공통 아이콘 패키지 배포와 QA를 진행하고 있습니다.",
+
+      image: snorose,
+
+      links: {
+        demo: "https://www.snorose.com/",
+        github: "https://github.com/snorose/snorose-front",
+        npm: "https://www.npmjs.com/package/@snorose/icons",
+      },
+
+      highlights: [
+        "학교 구성원 대상 커뮤니티 게시판",
+        "시험 후기 및 학습 자료 공유",
+        "외부 업체와 연계한 이벤트",
+      ],
+
+      contributions: [
+        "Tiptap 기반 에디터 도입 및 읽기 전용 에디터 구성",
+        "기존 게시글의 HTML 서식과 iframe 콘텐츠 표시 문제 대응",
+        "운영 중 오류 수정과 브라우저별 QA",
+        "카테고리 칩 등 UI 일관성 개선",
+        "공통 아이콘을 재사용할 수 있도록 @snorose/icons 패키지를 구성하고 npm에 배포",
+        "아이콘 사용 규칙과 문서 정리 및 패키지 자동 업데이트 기능 구현",
+      ],
+
+      troubleshooting: [
+        {
+          problem:
+            "기존 게시글을 마이그레이션하는 과정에서 일부 HTML 서식과 iframe 콘텐츠가 정상적으로 표시되지 않는 문제가 발생했습니다.",
+          solution:
+            "Tiptap 기반 에디터를 도입하고, 기존 콘텐츠를 표현하는 데 필요한 확장 기능과 읽기 전용 에디터를 구성했습니다. 문제가 발생한 게시글을 대상으로 표시 상태를 점검하며 수정했습니다.",
+          result:
+            "기존 게시글의 서식과 iframe 콘텐츠 표시를 개선하고, 반복적인 QA로 호환성을 확인했습니다.",
+        },
+      ],
+    },
+    {
       title: "MuseAI",
       service: "외국인 방문객을 위한 다국어 유물 해설 서비스",
       context: "디지털 인문학 콘텐츠 개발 연구 발표회",
@@ -378,48 +421,6 @@ const ProjectsSection = () => {
         {
           image: UNITRIP3,
           description: "사용자 정보를 수정하는 화면",
-        },
-      ],
-    },
-    {
-      title: "Snorose",
-      service: "숙명여자대학교 구성원을 위한 커뮤니티",
-      role: "Frontend Developer · Editor / Migration TF",
-      team: "팀 프로젝트 · 서비스 운영",
-      buttonText: "서비스 보기",
-      description:
-        "3만 명 이상의 사용자가 이용하는 숙명여자대학교 커뮤니티입니다. 프론트엔드 개발과 운영에 참여하며 에디터 개선, 기존 게시글 호환성 대응, 운영 오류 수정과 QA를 진행하고 있습니다.",
-
-      image: snorose,
-
-      links: {
-        demo: "https://www.snorose.com/",
-        github: "https://github.com/snorose/snorose-front",
-      },
-
-      highlights: [
-        "학교 구성원 대상 커뮤니티 게시판",
-        "시험 후기 및 학습 자료 공유",
-        "외부 업체와 연계한 이벤트",
-      ],
-
-      contributions: [
-        "Editor / Migration TF에서 Tiptap 기반 에디터 도입 및 개선",
-        "기존 게시글의 HTML 서식과 iframe 콘텐츠 표시 문제 대응",
-        "게시글 조회를 위한 읽기 전용 에디터 구성",
-        "운영 중 오류 수정과 브라우저별 QA",
-        "카테고리 칩 등 UI 일관성 개선",
-        "공통 아이콘 패키지의 npm 배포 및 자동 업데이트 기능 구현",
-      ],
-
-      troubleshooting: [
-        {
-          problem:
-            "기존 게시글을 마이그레이션하는 과정에서 일부 HTML 서식과 iframe 콘텐츠가 정상적으로 표시되지 않는 문제가 발생했습니다.",
-          solution:
-            "Tiptap 기반 에디터를 도입하고, 기존 콘텐츠를 표현하는 데 필요한 확장 기능과 읽기 전용 에디터를 구성했습니다. 문제가 발생한 게시글을 대상으로 표시 상태를 점검하며 수정했습니다.",
-          result:
-            "기존 게시글의 서식과 iframe 콘텐츠 표시를 개선하고, 반복적인 QA로 호환성을 확인했습니다.",
         },
       ],
     },
@@ -926,6 +927,16 @@ const ProjectsSection = () => {
                     className="rounded-lg border border-[#DDDFE5] bg-white px-4 py-2.5 text-sm font-semibold text-[#45453F] hover:border-[#4263EB] hover:text-[#4263EB]"
                   >
                     GitHub ↗
+                  </a>
+                )}
+                {selectedProject.links.npm && (
+                  <a
+                    href={selectedProject.links.npm}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-[#DDDFE5] bg-white px-4 py-2.5 text-sm font-semibold text-[#45453F] transition-colors hover:border-[#4263EB] hover:text-[#4263EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4263EB]"
+                  >
+                    npm 패키지 ↗
                   </a>
                 )}
               </div>

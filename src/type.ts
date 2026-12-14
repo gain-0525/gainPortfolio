@@ -21,6 +21,7 @@ export type Project = {
   links: {
     demo: string;
     github: string;
+    npm?: string;
   };
 
   highlights: string[];
