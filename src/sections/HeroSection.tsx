@@ -1,4 +1,4 @@
-import profileImage from "../assets/portfolio_profile.png";
+//import profileImage from "../assets/portfolio_profile.png";
 const AboutSection = () => {
   return (
     <section
@@ -15,14 +15,17 @@ const AboutSection = () => {
           {/* 왼쪽: 사진과 기본 정보 */}
           <aside className="mx-auto w-full max-w-[280px] lg:mx-0">
             <div className="mt-2 w-[180px] max-w-full overflow-hidden rounded-2xl">
-              <img
+              {/*<img
                 src={profileImage}
-                alt="김가인 프로필 사진"
+                alt="프로필 사진"
                 width={680}
                 height={680}
                 loading="lazy"
                 className="block aspect-square w-full object-cover object-[center_35%]"
-              />
+              /> */}
+              <div className="flex aspect-square w-[180px] max-w-full items-center justify-center rounded-2xl bg-[#ECEEF3]">
+                <span className="text-sm text-[#77776F]">프로필 사진</span>
+              </div>
             </div>
 
             <div className="mt-6">
