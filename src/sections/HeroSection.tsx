@@ -1,134 +1,148 @@
+import profileImage from "../assets/portfolio_profile.png";
 const AboutSection = () => {
-  const skills = [
-    "React",
-    "TypeScript",
-    "Java",
-    "Spring Boot",
-    "Spring Data JPA",
-    "MySQL",
-    "AWS EC2",
-    "Python",
-    "Tailwind CSS",
-    "Git",
-  ];
-
   return (
-    <section id="about" className="scroll-mt-32 bg-[#f8f7f4] px-8 py-32">
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="scroll-mt-24 bg-[#FDFCFA] px-6 py-20 sm:px-8 lg:py-24"
+    >
       <div className="mx-auto max-w-[1100px]">
-        {/* Section Label */}
-        <div className="mb-6">
-          <span className="rounded-full border border-black/[0.08] bg-white px-4 py-1.5 text-[12px] uppercase tracking-[0.14em] text-[#7a7570]">
-            About
-          </span>
-        </div>
+        <p className="my-10 text-lg font-bold tracking-[0.14em] text-[#4263EB]">
+          ABOUT ME
+        </p>
 
-        {/* Main Content */}
-        <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr]">
-          {/* Left */}
+        <div className="grid items-start gap-12 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-20">
+          {/* 왼쪽: 사진과 기본 정보 */}
+          <aside className="mx-auto w-full max-w-[280px] lg:mx-0">
+            <div className="mt-2 w-[180px] max-w-full overflow-hidden rounded-2xl">
+              <img
+                src={profileImage}
+                alt="김가인 프로필 사진"
+                width={680}
+                height={680}
+                loading="lazy"
+                className="block aspect-square w-full object-cover object-[center_35%]"
+              />
+            </div>
+
+            <div className="mt-6">
+              <h3 className="text-3xl font-bold tracking-tight text-[#252525]">
+                김가인
+                <span className="ml-3 text-base font-normal text-[#77776F]">
+                  Gain Kim
+                </span>
+              </h3>
+
+              <p className="mt-2 text-lg font-medium text-[#4263EB]">
+                Full Stack Developer
+              </p>
+
+              <dl className="mt-5 space-y-4 border-t border-[#E4E4DD] pt-5">
+                <div>
+                  <dt className="text-base text-[#77776F]">Education</dt>
+                  <dd className="mt-1.5 break-keep text-base leading-6 text-[#45453F]">
+                    숙명여자대학교 소프트웨어학부
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="text-base text-[#77776F]">Email</dt>
+                  <dd className="mt-1.5">
+                    <a
+                      href="mailto:kimgain0525@sookmyung.ac.kr"
+                      className="break-all text-base text-[#45453F] underline-offset-4 transition-colors hover:text-[#4263EB] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4263EB]"
+                    >
+                      kimgain0525@sookmyung.ac.kr
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-base text-[#77776F]">Channel</dt>
+                  <dd className="mt-1.5 flex flex-wrap gap-x-4 gap-y-2">
+                    <a
+                      href="https://github.com/gain-0525"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-base text-[#45453F] underline-offset-4 transition-colors hover:text-[#4263EB] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4263EB]"
+                    >
+                      GitHub ↗
+                    </a>
+
+                    <a
+                      href="https://gannispace.tistory.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-base text-[#45453F] underline-offset-4 transition-colors hover:text-[#4263EB] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4263EB]"
+                    >
+                      Blog ↗
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+          {/* 오른쪽: 소개 */}
           <div>
-            <h2 className="max-w-[700px] text-5xl leading-[1.15] tracking-tight text-[#1a1714]">
-              사용자 경험부터 서버 구조까지,
+            <h2
+              id="about-heading"
+              className="break-keep text-[30px] font-extrabold leading-[1.4] tracking-[-0.04em] text-[#252525] sm:text-[38px] lg:text-[42px]"
+            >
+              사용자 경험부터 서비스의 구조까지,
               <br />
-              서비스의 전체 흐름을 이해하고 구현하는 풀스택 개발자입니다.
+              <span className="text-[#4263EB]">함께 고민합니다.</span>
             </h2>
 
-            <p className="mt-10 max-w-[620px] text-[17px] leading-8 text-[#5f5a55]">
-              React와 TypeScript를 기반으로 사용자 중심의 웹 서비스를 개발하며,
-              Java와 Spring Boot를 활용한 백엔드 개발까지 경험을 확장하고
-              있습니다.
-              <br />
-              <br />
-              REST API 설계, 데이터베이스 모델링, 데이터 정합성 검증, 예외
-              처리부터 AWS 기반 서버 배포까지 직접 수행하며 서비스의 전체 구조를
-              이해하고자 노력합니다.
-              <br />
-              <br />
-              단순히 기능을 구현하는 것을 넘어, 안정적인 데이터 처리와 직관적인
-              사용자 경험을 함께 고민하며 실제 문제를 해결하는 개발자를
-              지향합니다.
+            <p className="mt-6 break-keep text-lg font-semibold leading-8 text-[#45453F]">
+              작은 불편을 발견하고,
+              <br className="sm:hidden" /> 실제로 쓰이는 서비스로 개선합니다.
             </p>
-          </div>
 
-          {/* Right */}
-          <div className="flex flex-col justify-between rounded-[32px] border border-black/[0.06] bg-white p-10 shadow-[0_10px_40px_rgba(0,0,0,0.03)]">
-            {/* Profile */}
-            <div>
-              <div className="mb-6 flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#1a1714] text-lg font-semibold text-white">
-                  G
-                </div>
+            <div className="mt-6 space-y-5 break-keep text-[18px] leading-8 text-[#686862]">
+              <p>
+                안녕하세요, 풀스택 개발자{" "}
+                <strong className="font-semibold text-[#252525]">김가인</strong>
+                입니다. React와 TypeScript를 기반으로 사용자 중심의 웹 서비스를
+                개발하며, Java와 Spring Boot를 활용한 백엔드까지 경험을 넓혀가고
+                있습니다.
+              </p>
 
-                <div>
-                  <h3 className="text-xl text-[#1a1714]">Gain Kim</h3>
+              <p>
+                API 설계, 데이터베이스 모델링, 데이터 정합성 검증과 예외
+                처리부터 AWS 기반 서버 배포까지 직접 경험하며 서비스의 전체
+                흐름을 이해하고 연결합니다.
+              </p>
 
-                  <p className="mt-1 text-sm text-[#7a7570]">
-                    Full Stack Developer
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-5 border-t border-black/[0.06] pt-6">
-                <div>
-                  <p className="mb-1 text-[12px] uppercase tracking-[0.12em] text-[#9a948e]">
-                    Email
-                  </p>
-
-                  <p className="text-[15px] leading-7 text-[#3f3a36]">
-                    kimgain0525@sookmyung.ac.kr
-                  </p>
-                </div>
-
-                <div>
-                  <p className="mb-1 text-[12px] uppercase tracking-[0.12em] text-[#9a948e]">
-                    Education
-                  </p>
-
-                  <p className="text-[15px] leading-7 text-[#3f3a36]">
-                    숙명여자대학교 소프트웨어학부
-                  </p>
-                </div>
-
-                <div>
-                  <p className="mb-1 text-[12px] uppercase tracking-[0.12em] text-[#9a948e]">
-                    Interested In
-                  </p>
-
-                  <p className="text-[15px] leading-7 text-[#3f3a36]">
-                    Full Stack · Backend · Cloud · AI
-                  </p>
-                </div>
-
-                <div>
-                  <p className="mb-1 text-[12px] uppercase tracking-[0.12em] text-[#9a948e]">
-                    Stack
-                  </p>
-
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="rounded-full bg-[#f4f2ef] px-3 py-1.5 text-sm text-[#5f5a55]"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
+              <p>
+                기능 구현에 더해{" "}
+                <strong className="font-semibold text-[#252525]">
+                  안정적인 데이터 처리와 직관적인 사용자 경험
+                </strong>
+                을 함께 고민하고, 실제 사용 과정에서 발견한 문제를 꾸준히
+                개선하는 개발자를 지향합니다.
+              </p>
             </div>
 
-            {/* Bottom */}
-            <div className="mt-10 flex items-center justify-between border-t border-black/[0.06] pt-6">
-              <div>
-                <p className="text-sm text-[#7a7570]">Based in</p>
-                <p className="mt-1 text-[#1a1714]">Seoul, South Korea</p>
-              </div>
-
-              <div className="flex items-center gap-2 rounded-full bg-green-800/[0.08] px-3 py-1.5 text-sm text-[#4a7a5a]">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#4a9a5a]" />
-                Open to Work
-              </div>
-            </div>
+            <a
+              href="mailto:kimgain0525@sookmyung.ac.kr"
+              className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#4263EB] px-5 py-3.5 text-base font-semibold text-white transition-colors hover:bg-[#3451C6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4263EB]"
+            >
+              이메일로 연락하기
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-4 w-4"
+              >
+                <path
+                  d="M5 12h14m-6-6 6 6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
